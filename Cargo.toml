@@ -1,0 +1,31 @@
+[package]
+name = "liquid-dock"
+version = "1.0.0"
+edition = "2021"
+description = "A lightweight liquid-glass dock for Windows, built in Rust"
+license = "MIT"
+
+[[bin]]
+name = "LiquidDock"
+path = "src/main.rs"
+
+[dependencies]
+tiny-skia = "0.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+
+
